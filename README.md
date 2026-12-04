@@ -101,9 +101,10 @@ those names.
 
 ## Quick start
 
+For a standalone clone, first [prepare the pinned public protocol source](docs/package-maintenance.md#prepare-the-protocol-for-a-standalone-clone). The package lock reads it from a sibling directory.
+
 ```bash
-# From this package directory. bond-api resolves via the local path source
-# `../bond-api` — a sibling bond-api checkout next to this package.
+# From this package directory, with the protocol source prepared as described above.
 uv sync --extra dev
 
 # Verify the environment and protocol conformance
