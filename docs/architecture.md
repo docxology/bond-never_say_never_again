@@ -171,7 +171,7 @@ impossible for the mission's results and the manuscript's tokens to disagree.
 
 ### `manuscript_variables.py` — token hydration
 
-`generate_variables()` loads `manuscript/config.yaml`, runs the live domain
+`generate_variables()` loads `docs/manuscript/config.yaml`, runs the live domain
 surface, and returns a flat `{TOKEN: str}` map: identity, replay and diff
 results, migration counts and fingerprint, every model parameter, the
 risk/allocation/learning outputs, and the environment stamp.
@@ -223,7 +223,7 @@ them leaves the tree clean.
 ## Determinism
 
 No RNG, no wall-clock, no network, and no filesystem reads outside
-`manuscript/config.yaml`. `MISSION_SEED` is recorded in provenance but seeds
+`docs/manuscript/config.yaml`. `MISSION_SEED` is recorded in provenance but seeds
 nothing, because nothing samples. `wall_time_s` is fixed at `0.0` deliberately:
 a real elapsed time would make otherwise-identical outcomes differ between
 runs. Read it as "not recorded", never as "instantaneous".

@@ -5,7 +5,8 @@
 Documentation for the `never_say_never_again` film package of PROJECT BOND,
 mission codename **REMOUNT**. This directory holds the *operational* docs — how
 the package is built, tested, and safely modified. The *scientific* write-up
-(what the models are and what they produced) lives in `../manuscript/`, and the
+(what the models are and what they produced) lives in `manuscript/` (publication
+status: [`MANUSCRIPT_STATUS.md`](manuscript/MANUSCRIPT_STATUS.md)), and the
 package overview lives in `../README.md`.
 
 ## What is in here
@@ -37,7 +38,7 @@ re-derived by rerunning the code.
 No metric in this package is written by hand. Domain modules hold the canonical
 constants, `src/never_say_never_again/manuscript_variables.py` reads them and
 emits `{{TOKEN}}` values, and the manuscript prose contains only tokens. The
-`manuscript/config.yaml` `remount:` block mirrors those constants for human
+`docs/manuscript/config.yaml` `remount:` block mirrors those constants for human
 readers, and the mirror is asserted against the code in
 `tests/test_manuscript_variables.py`, so it cannot drift silently. If you find
 yourself typing a number into prose, add a variable instead.

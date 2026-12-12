@@ -90,7 +90,7 @@ honest:
 | --- | --- | --- |
 | Domain purity | `test_domain_core_has_no_bond_api_imports` reads the seven core module files and asserts `bond_api` never appears | The layer contract eroding one import at a time |
 | Protocol conformance | `isinstance(provider, Protocol)` against the real frozen `bond_api` contract, plus discovery by slug | Silently breaking fleet consumers |
-| Token resolution | Every `{{TOKEN}}` in `manuscript/[0-9][0-9]_*.md` must exist in `generate_variables()`, and the resolved tree must be brace-clean | Raw braces reaching the PDF; tokens referencing nothing |
+| Token resolution | Every `{{TOKEN}}` in `docs/manuscript/[0-9][0-9]_*.md` must exist in `generate_variables()`, and the resolved tree must be brace-clean | Raw braces reaching the PDF; tokens referencing nothing |
 | No hand-authored metrics | The results section is scanned for bare decimals outside code spans and tokens | Prose numbers drifting from the code |
 | Config mirror | Every value in the `config.yaml` `remount:` block is asserted equal to the constant the code runs on, by a gate function the drift control also calls | Documentation describing a model nobody runs |
 | Allocation optimality | The greedy's weighted total must equal the maximum over every feasible split of the budget; the unweighted-selection variant must fail that same check | An optimality claim resting on a citation instead of a computation |
