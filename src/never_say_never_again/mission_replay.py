@@ -40,7 +40,7 @@ __all__ = [
 ]
 
 #: Package-wide deterministic seed. Recorded in every mission's ``Provenance``
-#: and mirrored by ``manuscript/config.yaml``. It is *provenance-only*: no code
+#: and mirrored by ``docs/manuscript/config.yaml``. It is *provenance-only*: no code
 #: path in this package draws a random number, so changing it cannot change a
 #: result. It lives in the pure core so the mission adapter, the manuscript
 #: tokens, and the config cross-check test all read one value.

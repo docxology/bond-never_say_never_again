@@ -32,7 +32,7 @@ are the ones that have actually caused problems here.
    `learning_curve.py`, and `sensitivity.py` import stdlib only — no `bond_api`, no
    `infrastructure`. `tests/test_mission_provider.py` enforces this by reading
    the files, so a stray import fails the suite rather than degrading quietly.
-3. **Never hand-author a metric.** Every number in `manuscript/` arrives as a
+3. **Never hand-author a metric.** Every number in `docs/manuscript/` arrives as a
    `{{TOKEN}}` from `manuscript_variables.py`. A test scans the results section
    for bare decimals and fails on any it finds.
 4. **No mock framework.** No `MagicMock`, no `mocker.patch`, no
@@ -87,5 +87,5 @@ failure — rerun with the sandbox disabled.
    rejects bad input without rejecting good input.
 4. If it produces a number the manuscript should state, add the token in
    `manuscript_variables.py`, reference `{{TOKEN}}` in the prose, and mirror any
-   new constant into `manuscript/config.yaml` (the mirror is gate-checked).
+   new constant into `docs/manuscript/config.yaml` (the mirror is gate-checked).
 5. Update `architecture.md`, the module table in `../README.md`, and `../TODO.md`.

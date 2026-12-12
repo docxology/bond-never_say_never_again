@@ -42,10 +42,10 @@ orientation; this is the checklist.
    network. Re-runs must be byte-identical, and
    `tests/test_regeneration_determinism.py` proves it by regenerating twice
    across a clock-second boundary. Dates in the manuscript come from
-   `paper.date` in `manuscript/config.yaml`, never from `datetime.now()`.
+   `paper.date` in `docs/manuscript/config.yaml`, never from `datetime.now()`.
    `MISSION_SEED` is provenance-only — nothing samples, so changing it cannot
    change a result.
-5. **No hand-authored metrics.** Every number in `manuscript/` is a `{{TOKEN}}`
+5. **No hand-authored metrics.** Every number in `docs/manuscript/` is a `{{TOKEN}}`
    hydrated from `manuscript_variables.py`. A test scans the results section for
    bare decimals and fails on any it finds.
 6. **Thin scripts.** `scripts/` may parse argv, call one adapter, print, and
@@ -55,7 +55,7 @@ orientation; this is the checklist.
    script used to build inline.
 7. **Single source per constant.** A canonical value lives in exactly one
    domain module. Do not redeclare it in a script, a test, or the config; read
-   it. `manuscript/config.yaml` mirrors these values for humans and the mirror
+   it. `docs/manuscript/config.yaml` mirrors these values for humans and the mirror
    is gate-checked against the code.
 
 ## 4. Traps this package has already hit
@@ -92,7 +92,7 @@ Each of these was a real defect. They are listed so they are not reintroduced.
    positive control for each guard.
 4. If it yields a number the manuscript should state, add the token in
    `manuscript_variables.py`, reference `{{TOKEN}}` in prose, and mirror any new
-   constant into `manuscript/config.yaml`.
+   constant into `docs/manuscript/config.yaml`.
 5. If it yields a figure, add a renderer to `figures.py` taking an explicit
    output path and returning it.
 6. Update [`architecture.md`](architecture.md), the module table in

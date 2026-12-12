@@ -19,7 +19,7 @@ expected_figures:
   - "output/figures/asset_allocation.png"
 
 expected_tables:
-  - "manuscript/03_results.md: command score original vs remount"
+  - "docs/manuscript/03_results.md: command score original vs remount"
 
 baseline: "original command score (identity config)"
 

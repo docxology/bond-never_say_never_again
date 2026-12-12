@@ -69,7 +69,7 @@ Adapters — the only modules that know about anything outside the core:
 | Module | Role |
 | --- | --- |
 | `src/never_say_never_again/mission.py` | Implements the frozen `bond_api.MissionProvider` (`brief`/`recon`/`plan`/`execute`/`debrief`); publishes six gadgets on a module-level `GADGET_REGISTRY`. |
-| `src/never_say_never_again/manuscript_variables.py` | Hydrates every manuscript `{{TOKEN}}` from `manuscript/config.yaml` plus the live domain surface. |
+| `src/never_say_never_again/manuscript_variables.py` | Hydrates every manuscript `{{TOKEN}}` from `docs/manuscript/config.yaml` plus the live domain surface. |
 | `src/never_say_never_again/figures.py` | Four deterministic Matplotlib (Agg) figures into `output/figures/`. |
 
 ## The MissionProvider surface
@@ -138,7 +138,7 @@ flows outward from it:
   writes the full outcome to `output/data/remount_outcome.json`.
 - **Read it**: `scripts/z_generate_manuscript_variables.py` writes every
   manuscript token to `output/data/manuscript_variables.json`.
-- **Narrative**: `manuscript/03_results.md`, where each quantity is a
+- **Narrative**: `docs/manuscript/03_results.md`, where each quantity is a
   `{{TOKEN}}` injected from the code — never hand-authored in prose.
 
 ## Verification
@@ -159,8 +159,8 @@ re-measure rather than trusting a figure quoted in prose.
 
 | Where | What |
 | --- | --- |
-| [`docs/`](docs/) | Operational docs — architecture, agent instructions, testing philosophy, style guide |
-| [`manuscript/`](manuscript/) | The scientific write-up: abstract through references, every metric tokenized |
+| [`docs/README.md`](docs/README.md) | Operational docs index — architecture, agent instructions, testing philosophy, style guide |
+| [`docs/manuscript/`](docs/manuscript/) | The scientific write-up: abstract through references, every metric tokenized |
 | [`AGENTS.md`](AGENTS.md) | Build/test/verify contract for agents |
 | [`TODO.md`](TODO.md) | Remaining work and declared integration points |
 | [`STANDALONE.md`](STANDALONE.md) | The fork contract this package was created under |

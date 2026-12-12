@@ -100,7 +100,7 @@ def test_every_prose_token_resolves_from_live_manuscript():
     """The live cross-reference gate: every {{TOKEN}} in numbered prose
     sections must exist in generate_variables()."""
     variables = generate_variables()
-    manuscript_dir = PACKAGE_ROOT / "manuscript"
+    manuscript_dir = PACKAGE_ROOT / "docs" / "manuscript"
     for section in sorted(manuscript_dir.glob("[0-9][0-9]_*.md")):
         text = section.read_text(encoding="utf-8")
         tokens = set(_TOKEN_RE.findall(text))
@@ -304,7 +304,7 @@ def test_no_bare_metric_numerals_in_results_prose():
     paths, and token braces. A hand-typed score like ``0.5161`` would trip this;
     a ``{{TOKEN}}`` would not.
     """
-    text = (PACKAGE_ROOT / "manuscript" / "03_results.md").read_text(encoding="utf-8")
+    text = (PACKAGE_ROOT / "docs" / "manuscript" / "03_results.md").read_text(encoding="utf-8")
     stripped = _TOKEN_RE.sub("TOKEN", text)
     stripped = re.sub(r"`[^`]*`", "CODE", stripped)
     stripped = re.sub(r"!\[[^\]]*\]\([^)]*\)", "FIGURE", stripped)

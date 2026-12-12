@@ -1,7 +1,7 @@
 """Manuscript variable hydration for the REMOUNT manuscript.
 
-Every ``{{TOKEN}}`` in ``manuscript/NN_*.md`` resolves through
-:func:`generate_variables`, which reads ``manuscript/config.yaml`` plus the
+Every ``{{TOKEN}}`` in ``docs/manuscript/NN_*.md`` resolves through
+:func:`generate_variables`, which reads ``docs/manuscript/config.yaml`` plus the
 live REMOUNT domain surface. Metrics are never hand-authored in prose: they
 flow through this module so the manuscript cannot drift from the code.
 
@@ -10,9 +10,9 @@ The consuming orchestrator is ``scripts/z_generate_manuscript_variables.py``
 ``tests/test_manuscript_variables.py``.
 
 No token in this module reads the wall clock. The document date is
-``paper.date`` in ``manuscript/config.yaml`` — a committed, reviewable value —
+``paper.date`` in ``docs/manuscript/config.yaml`` — a committed, reviewable value —
 so regenerating the manuscript is byte-identical, which is what
-``manuscript/06_reproducibility.md`` claims and what
+``docs/manuscript/06_reproducibility.md`` claims and what
 ``tests/test_regeneration_determinism.py`` enforces.
 """
 
@@ -73,7 +73,7 @@ __all__ = [
 ]
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "manuscript" / "config.yaml"
+DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "docs" / "manuscript" / "config.yaml"
 
 _TOKEN_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")
 
@@ -83,7 +83,7 @@ MISSION_CODENAME = "REMOUNT"
 
 
 def load_manuscript_config(config_path: str | Path | None = None) -> dict[str, Any]:
-    """Load and validate ``manuscript/config.yaml`` (or an explicit path)."""
+    """Load and validate ``docs/manuscript/config.yaml`` (or an explicit path)."""
     path = Path(config_path) if config_path is not None else DEFAULT_CONFIG_PATH
     if not path.is_file():
         raise FileNotFoundError(f"manuscript config not found: {path}")
@@ -132,7 +132,7 @@ def generate_variables(
     """Compute the ``{{TOKEN}}`` → value mapping for the manuscript.
 
     Args:
-        config_path: Override for ``manuscript/config.yaml``.
+        config_path: Override for ``docs/manuscript/config.yaml``.
         require_outputs: When True (default), verify the domain surface is
             non-empty — the strict-mode gate that replaces the exemplar's
             analysis-CSV requirement.
@@ -278,7 +278,7 @@ def resolve_manuscript_tree(
     manuscript_dir = (
         Path(manuscript_dir)
         if manuscript_dir is not None
-        else PACKAGE_ROOT / "manuscript"
+        else PACKAGE_ROOT / "docs" / "manuscript"
     )
     output_dir = (
         Path(output_dir)
