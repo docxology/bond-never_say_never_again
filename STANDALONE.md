@@ -2,8 +2,8 @@
 
 This package is a standalone BOND film package (codename REMOUNT). It:
 
-- Lives in its own checkout — `docxology/Private/bond-never_say_never_again`
-  under the GitVault tree, originally `projects/working/bond/never_say_never_again/`
+- Lives in its own checkout — `docxology/bond-never_say_never_again`,
+  originally `projects/working/bond/never_say_never_again/`
   inside the PROJECT BOND monorepo. Its canonical upstream is the GitHub
   repository `docxology/bond-never_say_never_again`, branch `main`.
 - Depends on the sibling `bond-api` package via a relative path in
