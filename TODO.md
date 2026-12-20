@@ -91,7 +91,7 @@ it delivers.
    exhaustive-optimality search with its unweighted-selection negative control.
 8. **Scope is exactly this directory.** The canonical upstream is the private
    GitHub repository `docxology/bond-never_say_never_again`; publish through
-   the GitVault tool, never by an ad-hoc push.
+   a reviewed pull request, never by an ad-hoc push.
 
 ## Guardrails to preserve
 

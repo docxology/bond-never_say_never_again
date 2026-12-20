@@ -5,7 +5,7 @@ distribution identity, Python selection, dependency provenance, and citation met
 
 A **PROJECT BOND** film package. Scope is EXACTLY this directory. Canonical
 upstream: `docxology/bond-never_say_never_again` on GitHub (branch `main`) —
-publish through the GitVault tool, never by an ad-hoc push.
+publish through a reviewed pull request, never by an ad-hoc push.
 
 ## Mission
 

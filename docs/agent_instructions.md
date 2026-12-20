@@ -8,8 +8,7 @@ orientation; this is the checklist.
 - Work only inside this package directory. Never edit a sibling BOND package,
   a bond root file, or the template repository.
 - The canonical upstream is **`docxology/bond-never_say_never_again`** (private,
-  branch `main`). Commit here; publish only through the GitVault tool
-  (`./_tools/vault --wait with-repo docxology/bond-never_say_never_again -- git push origin main`),
+  branch `main`). Commit here; publish only through a reviewed pull request,
   never by an ad-hoc push. Commit with path-scoped adds inside this repo only.
 - `output/` is git-ignored and fully regenerable. Never hand-edit anything
   under it, and never edit a generated artifact to make a gate pass.

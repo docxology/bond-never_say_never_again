@@ -61,7 +61,7 @@ uv run mypy src/ scripts/
   prose section; inject it as `{{TOKEN}}`.
 - **Lineage grep.** Use `rg "template[_]code_project"` (bracket-split) so a
   doc describing the verification cannot trip its own gate.
-- **Publish through the GitVault tool.** The canonical remote is
+- **Publish through a reviewed pull request.** The canonical remote is
   `docxology/bond-never_say_never_again`; never force-push.
 
 ## Cross-refs
