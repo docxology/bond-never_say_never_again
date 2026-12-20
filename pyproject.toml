@@ -34,7 +34,7 @@ dev = [
 # MissionProvider protocol). Films implement this package's mission.py against it.
 # The path is the sibling checkout next to this package (`../bond-api`), so the
 # monorepo-by-directory layout resolves in any parent directory — as a sibling
-# under the GitVault `docxology/Private/` slot, and as a sibling inside the
+# under the owner directory, and as a sibling inside the
 # original `projects/working/bond/` tree. Point it at a local bond-api checkout
 # before `uv sync` / `uv lock`.
 [tool.uv.sources]

@@ -16,7 +16,7 @@ are the ones that have actually caused problems here.
   bond root file, no template repo.
 - **Upstream is GitHub.** The canonical remote is
   `docxology/bond-never_say_never_again` (branch `main`). Commit here; publish
-  only through the GitVault tool, never by an ad-hoc push.
+  only through a reviewed pull request, never by an ad-hoc push.
 
 ## Before you touch anything
 
