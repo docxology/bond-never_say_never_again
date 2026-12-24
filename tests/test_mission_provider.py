@@ -7,6 +7,8 @@ only — no mocks.
 
 from __future__ import annotations
 
+import ast
+import sys
 from pathlib import Path
 
 import pytest
@@ -32,6 +34,55 @@ from never_say_never_again.mission import GADGET_REGISTRY, MissionProvider
 from never_say_never_again.mission_replay import LEGACY_SCENARIO, REMOUNT_CONFIG
 
 SRC = Path(__file__).resolve().parents[1] / "src"
+
+#: The seven pure core modules that must import only stdlib and each other.
+CORE_MODULE_NAMES = (
+    "asset_allocator",
+    "learning_curve",
+    "legacy_assets",
+    "mission_replay",
+    "op_diff",
+    "remount_risk",
+    "sensitivity",
+)
+
+
+def domain_purity_violations(source: str) -> list[str]:
+    """Return disallowed import targets in a core-module source string.
+
+    The layer contract is stdlib-only plus intra-core
+    ``never_say_never_again.<core>`` imports. ``bond_api``, ``infrastructure``,
+    any third-party root, and imports of adapter modules are violations.
+    """
+    allowed_roots = set(sys.stdlib_module_names) | {"never_say_never_again"}
+    violations: list[str] = []
+    for node in ast.walk(ast.parse(source)):
+        imported: list[str] = []
+        if isinstance(node, ast.Import):
+            imported = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                violations.append(
+                    f"relative import from {'.' * node.level}{node.module or ''}"
+                )
+                continue
+            if node.module == "never_say_never_again":
+                imported = [
+                    f"never_say_never_again.{alias.name}" for alias in node.names
+                ]
+            else:
+                imported = [node.module or ""]
+        else:
+            continue
+        for target in imported:
+            root = target.split(".", 1)[0]
+            if root not in allowed_roots:
+                violations.append(target)
+            elif root == "never_say_never_again" and target != "never_say_never_again":
+                submodule = target.split(".", 2)[1]
+                if submodule not in CORE_MODULE_NAMES:
+                    violations.append(target)
+    return violations
 
 
 def test_provider_satisfies_protocol():
@@ -151,21 +202,39 @@ def test_discovery_loads_provider_by_slug():
     assert isinstance(provider, Protocol)
 
 
-def test_domain_core_has_no_bond_api_imports():
-    """The pure domain modules must remain importable without bond-api."""
-    modules = [
-        "never_say_never_again.mission_replay",
-        "never_say_never_again.op_diff",
-        "never_say_never_again.legacy_assets",
-        "never_say_never_again.remount_risk",
-        "never_say_never_again.asset_allocator",
-        "never_say_never_again.learning_curve",
-        "never_say_never_again.sensitivity",
-    ]
-    for module_name in modules:
-        module_path = Path(SRC) / (module_name.replace(".", "/") + ".py")
-        text = module_path.read_text(encoding="utf-8")
-        assert "bond_api" not in text, f"{module_name} must not import bond_api"
+def test_domain_core_imports_only_stdlib_and_core_modules():
+    """The pure domain modules import stdlib and intra-core modules only."""
+    for name in CORE_MODULE_NAMES:
+        module_path = SRC / "never_say_never_again" / f"{name}.py"
+        violations = domain_purity_violations(module_path.read_text(encoding="utf-8"))
+        assert violations == [], f"{name} has disallowed imports: {violations}"
+
+
+def test_domain_purity_checker_rejects_disallowed_imports():
+    """Negative control: the checker fails on third-party, infra, and adapters."""
+    allowed = (
+        "from __future__ import annotations\n"
+        "import math\n"
+        "from dataclasses import dataclass\n"
+        "from never_say_never_again.op_diff import diff_outcomes\n"
+    )
+    assert domain_purity_violations(allowed) == []
+
+    disallowed = (
+        "import numpy\n"
+        "import yaml\n"
+        "from infrastructure import thing\n"
+        "import bond_api\n"
+        "from never_say_never_again.mission import MissionProvider\n"
+        "from never_say_never_again import mission\n"
+    )
+    violations = domain_purity_violations(disallowed)
+    assert "numpy" in violations
+    assert "yaml" in violations
+    assert "infrastructure" in violations
+    assert "bond_api" in violations
+    assert "never_say_never_again.mission" in violations
+    assert len(violations) == 6
 
 
 def test_purity_domain_core_pyc_importable_standalone():

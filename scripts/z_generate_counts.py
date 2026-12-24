@@ -80,7 +80,9 @@ def _test_counts_line(counts: dict[str, int]) -> str:
     """Render the measured passed/failed/skipped line for COUNTS.md."""
     return (
         f"- **Tests passed**: {counts['passed']} passed, "
-        f"{counts['failed']} failed, {counts['skipped']} skipped"
+        f"{counts['failed']} failed, {counts['skipped']} skipped "
+        "(excludes the `test_z_generate_counts` meta-test, which re-invokes "
+        "this generator)"
     )
 
 
@@ -218,7 +220,19 @@ def _main() -> int:
         _test_counts_line(counts),
         f"- **Source coverage on `src/`**: **{total['percent_covered']:.2f} %** (line + branch, floor 90 %)",
         "",
-        "Command: `uv run pytest tests/ --cov=src --cov-fail-under=90`",
+        (
+            "Measuring command for the recorded counts: "
+            "`uv run pytest tests/ --cov=src --cov-fail-under=90 "
+            '-k "not test_z_generate_counts"`'
+        ),
+        "",
+        (
+            "The meta-test `test_z_generate_counts_regenerates_identical_file` "
+            "is excluded from that nested run because it re-invokes this "
+            "generator. The full verification gate "
+            "`uv run pytest tests/ --cov=src --cov-fail-under=90` therefore "
+            "runs one additional test."
+        ),
         "",
         "## Module coverage (from the gate run)",
         "",

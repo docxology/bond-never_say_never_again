@@ -22,7 +22,7 @@ the protocol, the manuscript, and Matplotlib.
 
 | Surface | Rule |
 | --- | --- |
-| `src/never_say_never_again/mission_replay.py`, `op_diff.py`, `legacy_assets.py`, `remount_risk.py`, `asset_allocator.py`, `learning_curve.py` (mathematical core) | Pure deterministic logic — **no** `bond_api`, **no** `infrastructure`; no third-party imports, only the stdlib and other modules of this same core (`asset_allocator.py` and `learning_curve.py` import `mission_replay.py` so their canonical inputs are derived from the scenario rather than re-declared). Enforced by `tests/test_mission_provider.py`, which reads the files. |
+| `src/never_say_never_again/mission_replay.py`, `op_diff.py`, `legacy_assets.py`, `remount_risk.py`, `asset_allocator.py`, `learning_curve.py`, `sensitivity.py` (mathematical core) | Pure deterministic logic — **no** `bond_api`, **no** `infrastructure`; no third-party imports, only the stdlib and other modules of this same core (`asset_allocator.py`, `learning_curve.py`, `op_diff.py`, and `sensitivity.py` import `mission_replay.py` so their canonical inputs are derived from the scenario rather than re-declared). Enforced by `tests/test_mission_provider.py`, which parses the files' imports with `ast`. |
 | `src/never_say_never_again/mission.py` | The only module importing `bond_api`. Thin adapter: implements the frozen `MissionProvider`, registers gadgets |
 | `src/never_say_never_again/manuscript_variables.py` | Hydrates `{{TOKEN}}`s from `docs/manuscript/config.yaml` + the live domain surface |
 | `src/never_say_never_again/figures.py` | Deterministic Matplotlib (Agg) to `output/figures/` |
@@ -65,7 +65,7 @@ at `0.0` deliberately — read it as "not recorded", not "instantaneous".
 uv sync --extra dev                                 # bond-api via local path source
 uv run python scripts/00_preflight.py               # protocol conformance
 uv run python scripts/run_mission.py                # full five-stage flow
-uv run python scripts/z_generate_manuscript_variables.py   # tokens + 4 figures
+uv run python scripts/z_generate_manuscript_variables.py   # tokens + 5 figures
 ```
 
 ## Verification
@@ -75,6 +75,7 @@ uv run pytest tests/ --cov=src --cov-fail-under=90
 uv run ruff check src/ scripts/ tests/
 uv run ruff format --check src/ scripts/ tests/
 uv run mypy src/ scripts/
+uv run pytest tests/test_docs_links.py -q                                     # relative markdown links resolve
 rg -n "template[_]code_project" . --glob '!uv.lock' --glob '!.git/**'   # expect zero
 git status --short   # clean after commit
 ```
@@ -85,6 +86,10 @@ sandbox disabled. If coverage dies with `no such table: meta` on its data file,
 the working tree is on a filesystem its SQLite store rejects — rerun with
 `COVERAGE_FILE` pointed at a local disk (`COVERAGE_FILE=/tmp/.coverage`).
 
+`.github/workflows/ci.yml` runs the same five verification gates on every pull
+request targeting `main`, and the `verify` check is required by branch
+protection.
+
 ## Reference
 
 Operational detail lives in `docs/`: [`docs/AGENTS.md`](docs/AGENTS.md) is the
@@ -92,6 +97,6 @@ agent entry point, with [`docs/architecture.md`](docs/architecture.md),
 [`docs/agent_instructions.md`](docs/agent_instructions.md) (including the traps
 this package has already hit), [`docs/testing_philosophy.md`](docs/testing_philosophy.md),
 and [`docs/style_guide.md`](docs/style_guide.md). Manuscript rules are in
-[`manuscript/AGENTS.md`](manuscript/AGENTS.md). When a dependency
+[`docs/manuscript/AGENTS.md`](docs/manuscript/AGENTS.md). When a dependency
 (`bond-utilities`) is needed but not yet bound, declare the integration point in
 `TODO.md` rather than stalling.
