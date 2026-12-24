@@ -51,6 +51,39 @@ uv run python scripts/z_generate_counts.py
 """
 
 
+_COUNT_KEYS = ("passed", "failed", "skipped", "error", "xfailed", "xpassed")
+_COUNT_PATTERN = re.compile(
+    r"(\d+)\s+(passed|failed|skipped|xfailed|xpassed|errors?)\b"
+)
+_SUMMARY_TIME_PATTERN = re.compile(r"\bin\s+\d+(?:\.\d+)?s\b")
+
+
+def _parse_pytest_counts(output: str) -> dict[str, int]:
+    """Extract pytest's summary counts (passed/failed/skipped/...) from output.
+
+    Only the final summary line (the one ending in ``in <elapsed>s``) is
+    scanned so warning prose and progress output cannot contribute counts.
+    """
+    counts = {key: 0 for key in _COUNT_KEYS}
+    summary = ""
+    for line in reversed(output.splitlines()):
+        if _SUMMARY_TIME_PATTERN.search(line):
+            summary = line
+            break
+    for count, label in _COUNT_PATTERN.findall(summary):
+        key = "error" if label.startswith("error") else label
+        counts[key] += int(count)
+    return counts
+
+
+def _test_counts_line(counts: dict[str, int]) -> str:
+    """Render the measured passed/failed/skipped line for COUNTS.md."""
+    return (
+        f"- **Tests passed**: {counts['passed']} passed, "
+        f"{counts['failed']} failed, {counts['skipped']} skipped"
+    )
+
+
 def _module_rows(data: dict) -> str:
     """Markdown rows for each measured ``src/`` module and a total row."""
     rows: list[str] = []
@@ -87,7 +120,17 @@ def _main() -> int:
     parser.add_argument(
         "--tests",
         default=None,
-        help="expected test count (default: measured)",
+        help="expected passed-test count (default: measured)",
+    )
+    parser.add_argument(
+        "--failed",
+        default="0",
+        help="failed-test count to record with --tests (default: 0)",
+    )
+    parser.add_argument(
+        "--skipped",
+        default="0",
+        help="skipped-test count to record with --tests (default: 0)",
     )
     args = parser.parse_args()
 
@@ -139,18 +182,24 @@ def _main() -> int:
 
     total = data["totals"]
 
-    # Test-pass count: not in coverage JSON. When we ran pytest ourselves, parse
-    # it from the summary line ("171 passed, 0 failed, 0 skipped"); when reading
-    # an existing JSON, the caller supplies it via ``--tests``.
+    # Test counts: not in coverage JSON. When we ran pytest ourselves, parse
+    # them from the summary line; when reading an existing JSON, the caller
+    # supplies them via ``--tests``/``--failed``/``--skipped``.
     if args.tests:
-        tests_passed = int(args.tests)
+        counts = {
+            "passed": int(args.tests),
+            "failed": int(args.failed),
+            "skipped": int(args.skipped),
+        }
     elif _ran:
         assert proc is not None  # _ran is only True when we just ran pytest
-        m = re.search(r"(\d+) passed", proc.stdout)
-        if m is None:
-            print("could not parse pytest pass count from output", file=sys.stderr)
+        counts = _parse_pytest_counts(proc.stdout)
+        if not any(counts.values()):
+            print(
+                "could not parse pytest summary counts from output",
+                file=sys.stderr,
+            )
             return 1
-        tests_passed = int(m.group(1))
     else:
         # Reading JSON without a supplied count: cannot fabricate one.
         print(
@@ -158,8 +207,15 @@ def _main() -> int:
         )
         return 1
 
+    if counts["skipped"]:
+        print(
+            f"warning: {counts['skipped']} skipped test(s) — "
+            "the package invariant is zero skipped",
+            file=sys.stderr,
+        )
+
     body: list[str] = [
-        f"- **Tests passed**: {tests_passed} passed, 0 failed, 0 skipped",
+        _test_counts_line(counts),
         f"- **Source coverage on `src/`**: **{total['percent_covered']:.2f} %** (line + branch, floor 90 %)",
         "",
         "Command: `uv run pytest tests/ --cov=src --cov-fail-under=90`",

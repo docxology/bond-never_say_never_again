@@ -7,12 +7,23 @@ self-bootstrap ``src/`` onto ``sys.path``.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load_script_module(name: str):
+    """Load a script by path so its pure helpers can be unit-tested."""
+    path = PROJECT_ROOT / "scripts" / name
+    spec = importlib.util.spec_from_file_location(f"_script_{path.stem}", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def _run(name: str, *args: str) -> subprocess.CompletedProcess[str]:
@@ -114,3 +125,18 @@ def test_z_generate_counts_regenerates_identical_file(tmp_path: Path):
     committed = PROJECT_ROOT / "docs" / "_generated" / "COUNTS.md"
     assert committed.is_file()
     assert out.read_bytes() == committed.read_bytes()
+
+
+def test_generate_counts_parses_measured_failures_and_skips():
+    """Synthetic pytest summary: skipped/failed are measured, not hardcoded."""
+    module = _load_script_module("z_generate_counts.py")
+    counts = module._parse_pytest_counts(
+        ".....EE\n1 failed, 170 passed, 2 skipped, 1 xfailed, 3 warnings in 12.34s\n"
+    )
+    assert counts["passed"] == 170
+    assert counts["failed"] == 1
+    assert counts["skipped"] == 2
+    assert counts["xfailed"] == 1
+    line = module._test_counts_line(counts)
+    assert "170 passed, 1 failed, 2 skipped" in line
+    assert "0 failed, 0 skipped" not in line

@@ -18,28 +18,17 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Protocol
 
-from never_say_never_again.mission_replay import ReplayResult
+from never_say_never_again.mission_replay import (
+    LEGACY_SCENARIO,
+    ReplayResult,
+    Scenario,
+)
 
 __all__ = ["OBJECTIVE_DIFF_ORDER", "ObjectiveDiff", "OpDiff", "diff_outcomes"]
 
 #: Canonical verdict ordering used for stable reports.
 OBJECTIVE_DIFF_ORDER = ("improved", "regressed", "unchanged")
-
-
-class _WeightCarrier(Protocol):
-    """Read-only view of anything carrying an objective id and a weight.
-
-    Satisfied by :class:`~.mission_replay.ObjectiveSpec` (the canonical case)
-    and by :class:`_UnityObjective` (the unknown-scenario fallback).
-    """
-
-    @property
-    def objective_id(self) -> str: ...  # pragma: no cover - structural stub
-
-    @property
-    def weight(self) -> float: ...  # pragma: no cover - structural stub
 
 
 @dataclass(frozen=True)
@@ -78,11 +67,15 @@ class OpDiff:
         diffs: Per-objective diffs, in the original scenario's order.
         mean_delta: Arithmetic mean of per-objective deltas.
         weighted_delta: Weight-weighted mean of per-objective deltas (uses the
-            original scenario's objective weights).
+            originating scenario's objective weights).
         improved: Count of improved objectives.
         regressed: Count of regressed objectives.
         unchanged: Count of unchanged objectives.
         overall: Overall verdict derived from ``weighted_delta``.
+        only_original: Objective ids present in the original replay but absent
+            from the remount, in the original result's order.
+        only_remount: Objective ids present in the remount but absent from the
+            original, in the remount result's order.
     """
 
     diffs: tuple[ObjectiveDiff, ...]
@@ -92,25 +85,32 @@ class OpDiff:
     regressed: int
     unchanged: int
     overall: str
+    only_original: tuple[str, ...] = ()
+    only_remount: tuple[str, ...] = ()
+
+    @property
+    def mismatched(self) -> bool:
+        """True when the two replays cover different objective sets."""
+        return bool(self.only_original or self.only_remount)
 
 
 def diff_outcomes(
     original: ReplayResult,
     remount: ReplayResult,
     *,
+    scenario: Scenario | None = None,
     epsilon: float = 1e-9,
 ) -> OpDiff:
     """Compare the original and remount replays into an :class:`OpDiff`.
 
     Objectives are aligned by id, in the *original* result's order. Scores for
-    the remount are looked up by id; the aggregate weight uses the original
-    scenario's objective weights.
+    the remount are looked up by id. The aggregate weight uses ``scenario``
+    when supplied; otherwise the canonical scenario's weights are used when the
+    result names the canonical scenario, and unity weights otherwise.
 
-    Objectives present on only one side are **skipped entirely**: they produce
-    no :class:`ObjectiveDiff` and contribute to none of the counts or averages.
-    A caller that needs to detect an objective-set mismatch must compare the
-    two results' objective ids itself — ``len(diff.diffs)`` below either
-    result's outcome count is the signal.
+    Objectives present on only one side are **not** diffed and do not
+    contribute to the counts or averages; they are reported instead in
+    :attr:`OpDiff.only_original` and :attr:`OpDiff.only_remount`.
     """
     if not isinstance(original, ReplayResult) or not isinstance(remount, ReplayResult):
         raise ValueError("diff_outcomes requires two ReplayResult instances")
@@ -123,12 +123,24 @@ def diff_outcomes(
         raise ValueError("epsilon must be a finite non-negative number")
 
     remount_by_id = {outcome.objective_id: outcome for outcome in remount.outcomes}
+    original_ids = {outcome.objective_id for outcome in original.outcomes}
+    remount_ids = set(remount_by_id)
+    only_original = tuple(
+        outcome.objective_id
+        for outcome in original.outcomes
+        if outcome.objective_id not in remount_ids
+    )
+    only_remount = tuple(
+        outcome.objective_id
+        for outcome in remount.outcomes
+        if outcome.objective_id not in original_ids
+    )
 
     diffs: list[ObjectiveDiff] = []
     improved = 0
     regressed = 0
     unchanged = 0
-    weight_map = {spec.objective_id: spec.weight for spec in _objective_specs(original)}
+    weight_map = _weight_map(original, scenario)
     delta_sum = 0.0
     weighted_sum = 0.0
     weight_total = 0.0
@@ -170,38 +182,21 @@ def diff_outcomes(
         regressed=regressed,
         unchanged=unchanged,
         overall=_verdict(weighted_delta, epsilon),
+        only_original=only_original,
+        only_remount=only_remount,
     )
 
 
-def _objective_specs(result: ReplayResult) -> list[_WeightCarrier]:
-    """Recover per-objective weights for a replay result.
+def _weight_map(result: ReplayResult, scenario: Scenario | None) -> dict[str, float]:
+    """Per-objective weights for the diff.
 
-    A :class:`~.mission_replay.ReplayResult` does not carry the weights it was
-    scored with — only the scenario *name*. For the one canonical scenario the
-    package ships (``THUNDERBALL-65``) the weights are looked up from the
-    module constant; for any other scenario every objective gets unity weight,
-    which makes ``weighted_delta`` degrade gracefully to ``mean_delta`` rather
-    than fail.
-
-    Caveat this deliberately accepts: a caller-built scenario that reuses the
-    name ``THUNDERBALL-65`` with different weights would be scored against the
-    canonical weights. The alternative — threading the ``Scenario`` object
-    through :func:`diff_outcomes` — would change that function's signature,
-    which fleet consumers call.
+    The caller's originating :class:`~.mission_replay.Scenario` is the source
+    of truth when supplied. Without it, the canonical scenario's weights are
+    used for the canonical scenario name and unity weights are used for any
+    other name, preserving the previous compatibility behaviour.
     """
-    from never_say_never_again.mission_replay import LEGACY_SCENARIO
-
+    if scenario is not None:
+        return {spec.objective_id: spec.weight for spec in scenario.objectives}
     if result.scenario == LEGACY_SCENARIO.name:
-        return list(LEGACY_SCENARIO.objectives)
-    return [
-        _UnityObjective(objective_id=outcome.objective_id)
-        for outcome in result.outcomes
-    ]
-
-
-class _UnityObjective:
-    """Minimal weight carrier for objectives from unknown/unregistered scenarios."""
-
-    def __init__(self, objective_id: str, weight: float = 1.0) -> None:
-        self.objective_id = objective_id
-        self.weight = weight
+        return {spec.objective_id: spec.weight for spec in LEGACY_SCENARIO.objectives}
+    return {}

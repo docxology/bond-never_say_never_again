@@ -115,11 +115,18 @@ class Scenario:
             raise ValueError(
                 "Scenario.objectives must be a non-empty tuple of ObjectiveSpec"
             )
+        seen_ids: set[str] = set()
         for objective in self.objectives:
             if not isinstance(objective, ObjectiveSpec):
                 raise ValueError(
                     "Scenario.objectives entries must be ObjectiveSpec instances"
                 )
+            if objective.objective_id in seen_ids:
+                raise ValueError(
+                    f"Scenario.objectives contains duplicate objective_id: "
+                    f"{objective.objective_id!r}"
+                )
+            seen_ids.add(objective.objective_id)
         if (
             isinstance(self.timeline_days, bool)
             or not isinstance(self.timeline_days, int)

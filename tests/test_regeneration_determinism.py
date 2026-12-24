@@ -1,6 +1,6 @@
 """The byte-level reproducibility claim, enforced by regenerating twice.
 
-``manuscript/06_reproducibility.md`` claims REMOUNT's persisted artifacts are
+``docs/manuscript/06_reproducibility.md`` claims REMOUNT's persisted artifacts are
 byte-identical across runs. This module is that claim's binding: it runs the
 real generator — the production entry point, as a subprocess, exactly as a
 reader would — twice into two clean output roots, separated by more than one

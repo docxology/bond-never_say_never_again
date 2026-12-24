@@ -18,4 +18,4 @@ construction.
 | `test_scripts_smoke.py` | Subprocess smoke of every thin CLI (exit 0 + artifact assertions) |
 
 `conftest.py` pins `MPLBACKEND=Agg` and adds `src/` to `sys.path`. The
-`test_manuscript_variables.py` gate scans `manuscript/[0-9][0-9]_*.md` only.
+`test_manuscript_variables.py` gate scans `docs/manuscript/[0-9][0-9]_*.md` only.

@@ -41,7 +41,7 @@ All canonical numeric constants live in the domain modules
 `asset_allocator.py`, `learning_curve.py`, `sensitivity.py`), shared by the
 mission adapter, the manuscript tokens, and the figures — no duplicated
 numbers.
-`manuscript/config.yaml` mirrors the same values for human readers, and
+`docs/manuscript/config.yaml` mirrors the same values for human readers, and
 `tests/test_manuscript_variables.py` asserts the mirror matches the code, so a
 constant changed in one place and not the other fails the suite.
 

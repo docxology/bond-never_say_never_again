@@ -24,7 +24,7 @@ the protocol, the manuscript, and Matplotlib.
 | --- | --- |
 | `src/never_say_never_again/mission_replay.py`, `op_diff.py`, `legacy_assets.py`, `remount_risk.py`, `asset_allocator.py`, `learning_curve.py` (mathematical core) | Pure deterministic logic — **no** `bond_api`, **no** `infrastructure`; no third-party imports, only the stdlib and other modules of this same core (`asset_allocator.py` and `learning_curve.py` import `mission_replay.py` so their canonical inputs are derived from the scenario rather than re-declared). Enforced by `tests/test_mission_provider.py`, which reads the files. |
 | `src/never_say_never_again/mission.py` | The only module importing `bond_api`. Thin adapter: implements the frozen `MissionProvider`, registers gadgets |
-| `src/never_say_never_again/manuscript_variables.py` | Hydrates `{{TOKEN}}`s from `manuscript/config.yaml` + the live domain surface |
+| `src/never_say_never_again/manuscript_variables.py` | Hydrates `{{TOKEN}}`s from `docs/manuscript/config.yaml` + the live domain surface |
 | `src/never_say_never_again/figures.py` | Deterministic Matplotlib (Agg) to `output/figures/` |
 | `scripts/` | Thin orchestrators only — argv, one adapter call, printing, writes under `output/`. No domain object construction. |
 | Live counts | `docs/_generated/COUNTS.md` — never hardcode test totals or coverage % in prose |
@@ -52,7 +52,7 @@ resolved manuscript tree are all byte-identical across runs — enforced by
 `tests/test_regeneration_determinism.py`, which regenerates the whole artifact
 set twice, more than a clock-second apart, into two clean roots and compares
 SHA-256 per file. The manuscript's date is `paper.date` from
-`manuscript/config.yaml` (token `{{MANUSCRIPT_DATE}}`), a committed value; a
+`docs/manuscript/config.yaml` (token `{{MANUSCRIPT_DATE}}`), a committed value; a
 generation timestamp read from the clock lived here until 2026-08-05 and made
 the byte-identical claim false, so do not reintroduce one. `MISSION_SEED`
 (defined in `mission_replay.py`, mirrored in `config.yaml`) is provenance-only:

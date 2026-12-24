@@ -13,7 +13,7 @@ Layout:
 | `learning_curve.py` | Exponential replay-learning forecast (`forecast_replay`, `LearningReplayForecast`) |
 | `sensitivity.py` | One-at-a-time sensitivity analysis (`robust_range`, `sensitivity_summary`) |
 | `mission.py` | Thin `bond_api.MissionProvider` adapter + gadget registration |
-| `manuscript_variables.py` | `{{TOKEN}}` hydration from `manuscript/config.yaml` + domain surface |
+| `manuscript_variables.py` | `{{TOKEN}}` hydration from `docs/manuscript/config.yaml` + domain surface |
 | `figures.py` | Deterministic Matplotlib figures (Agg) to `output/figures/` |
 | `__init__.py` | Public API + `__version__ = "0.1.0"` |
 
