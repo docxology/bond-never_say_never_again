@@ -53,19 +53,19 @@ redeclares: `LEGACY_SCENARIO` (the canonical `THUNDERBALL-65` dataset),
 
 ### `op_diff.py` — the comparison
 
-`diff_outcomes(original, remount)` aligns two `ReplayResult`s by objective id in
-the original's order, producing an `ObjectiveDiff` per objective (both scores,
-the signed delta, and an `improved`/`regressed`/`unchanged` verdict against an
-epsilon) and an aggregate `OpDiff` with the mean delta, the weight-weighted
-delta, the three counts, and an overall verdict.
+`diff_outcomes(original, remount, *, scenario=None)` aligns two `ReplayResult`s
+by objective id in the original's order, producing an `ObjectiveDiff` per
+objective (both scores, the signed delta, and an
+`improved`/`regressed`/`unchanged` verdict against an epsilon) and an aggregate
+`OpDiff` with the mean delta, the weight-weighted delta, the three counts, and
+an overall verdict.
 
-Two behaviours worth knowing before you call it. Objectives present on only one
-side are **skipped entirely** — no diff row, no count, no contribution to
-either average; the only signal is that `len(diff.diffs)` is short. And because
-a `ReplayResult` records the scenario *name* rather than its weights, weights
-are recovered by name: the canonical scenario gets its real weights, anything
-else gets unity weights so the weighted delta degrades to the plain mean rather
-than failing.
+Objectives present on only one side are not diffed and do not contribute to the
+counts or averages; their ids are exposed in `OpDiff.only_original` and
+`OpDiff.only_remount` so callers can detect an objective-set mismatch. Weights
+come from the originating `scenario` when supplied; without it, the canonical
+scenario name uses the canonical weights and any other name uses unity weights
+so the weighted delta degrades to the plain mean rather than failing.
 
 ### `legacy_assets.py` — migration and integrity
 

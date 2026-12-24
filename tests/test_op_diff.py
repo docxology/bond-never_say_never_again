@@ -38,6 +38,9 @@ def canonical_diff() -> OpDiff:
 def test_canonical_overall_verdict(canonical_diff: OpDiff):
     assert canonical_diff.overall == "improved"
     assert canonical_diff.weighted_delta > 0.0
+    assert canonical_diff.only_original == ()
+    assert canonical_diff.only_remount == ()
+    assert canonical_diff.mismatched is False
 
 
 def test_canonical_per_objective_improvement(canonical_diff: OpDiff):
@@ -163,12 +166,11 @@ def test_custom_epsilon_reclassifies_tiny_deltas_as_unchanged():
 
 
 def test_objective_present_on_only_one_side_is_skipped_entirely():
-    """An objective missing from the remount contributes to nothing.
+    """Unmatched objectives are surfaced on the diff rather than silently lost.
 
-    This covers the documented skip path and pins the documented semantics:
-    the objective produces no diff row, is counted in none of the
-    improved/regressed/unchanged tallies, and does not enter either average.
-    A caller detects the mismatch only by comparing lengths.
+    The intersection is still what is diffed and aggregated, but the missing
+    ids are now reported in ``only_original`` / ``only_remount`` so a caller
+    can detect an objective-set mismatch.
     """
     engine = ReplayEngine()
     shared = ObjectiveSpec(
@@ -189,11 +191,93 @@ def test_objective_present_on_only_one_side_is_skipped_entirely():
 
     assert [d.objective_id for d in diff.diffs] == ["shared"]
     assert diff.improved + diff.regressed + diff.unchanged == 1
-    assert len(diff.diffs) < len(original.outcomes)  # the mismatch signal
+    assert diff.only_original == ("dropped",)
+    assert diff.only_remount == ()
+    assert diff.mismatched is True
     # The dropped objective carried weight 9.0; had it leaked into the
     # aggregate it would have dominated. Unity weights make the two averages
     # coincide for the single surviving objective.
     assert diff.weighted_delta == pytest.approx(diff.mean_delta, abs=TOL)
+
+
+def test_unmatched_remount_objectives_are_reported_in_remount_order():
+    engine = ReplayEngine()
+    shared = ObjectiveSpec(
+        objective_id="shared", weight=1.0, difficulty=0.5, baseline_intel=0.5
+    )
+    added_a = ObjectiveSpec(
+        objective_id="added-a", weight=1.0, difficulty=0.5, baseline_intel=0.5
+    )
+    added_b = ObjectiveSpec(
+        objective_id="added-b", weight=1.0, difficulty=0.5, baseline_intel=0.5
+    )
+    base = Scenario(name="BASE", objectives=(shared,))
+    extended = Scenario(name="EXTENDED", objectives=(shared, added_a, added_b))
+
+    diff = diff_outcomes(
+        engine.replay(base, RemountConfig(intel_bonus=0.0)),
+        engine.replay(extended, RemountConfig(intel_bonus=0.0)),
+    )
+
+    assert [d.objective_id for d in diff.diffs] == ["shared"]
+    assert diff.only_original == ()
+    assert diff.only_remount == ("added-a", "added-b")
+    assert diff.mismatched is True
+
+
+def test_scenario_weights_override_scenario_name():
+    """A same-named scenario with custom weights is weighted by those weights."""
+    engine = ReplayEngine()
+    custom = Scenario(
+        name="THUNDERBALL-65",
+        objectives=(
+            ObjectiveSpec(
+                objective_id="recover_weapons",
+                weight=100.0,
+                difficulty=0.5,
+                baseline_intel=0.8,
+            ),
+            ObjectiveSpec(
+                objective_id="neutralize_cell",
+                weight=1.0,
+                difficulty=0.9,
+                baseline_intel=0.1,
+            ),
+        ),
+    )
+    original = engine.replay(custom, RemountConfig(intel_bonus=0.0))
+    remount = engine.replay(custom, RemountConfig(intel_bonus=0.15))
+
+    diff = diff_outcomes(original, remount, scenario=custom)
+
+    expected = (100.0 * diff.diffs[0].delta + 1.0 * diff.diffs[1].delta) / 101.0
+    canonical = (0.35 * diff.diffs[0].delta + 0.30 * diff.diffs[1].delta) / 0.65
+    assert diff.weighted_delta == pytest.approx(expected, abs=TOL)
+    assert abs(diff.weighted_delta - canonical) > 1e-4
+
+
+def test_scenario_weights_for_unknown_scenario_are_not_unity():
+    """An unknown-name scenario keeps its own weights when the scenario is passed."""
+    engine = ReplayEngine()
+    scenario = Scenario(
+        name="NOT-A-CANONICAL-SCENARIO",
+        objectives=(
+            ObjectiveSpec(
+                objective_id="a", weight=1.0, difficulty=0.4, baseline_intel=0.5
+            ),
+            ObjectiveSpec(
+                objective_id="b", weight=99.0, difficulty=0.6, baseline_intel=0.3
+            ),
+        ),
+    )
+    original = engine.replay(scenario, RemountConfig(intel_bonus=0.0))
+    remount = engine.replay(scenario, RemountConfig(intel_bonus=0.25))
+
+    diff = diff_outcomes(original, remount, scenario=scenario)
+
+    expected = (diff.diffs[0].delta + 99.0 * diff.diffs[1].delta) / 100.0
+    assert diff.weighted_delta == pytest.approx(expected, abs=TOL)
+    assert diff.weighted_delta != pytest.approx(diff.mean_delta, abs=1e-4)
 
 
 def test_unknown_scenario_falls_back_to_unity_weights():

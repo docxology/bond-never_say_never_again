@@ -103,7 +103,7 @@ def manuscript_date(config: dict[str, Any]) -> str:
     is read from the committed config and never from the wall clock, so two
     regenerations at the same commit produce byte-identical artifacts. A
     wall-clock stamp here would silently falsify the byte-level reproducibility
-    claim in ``manuscript/06_reproducibility.md``.
+    claim in ``docs/manuscript/06_reproducibility.md``.
     """
     paper = config.get("paper", {})
     if not isinstance(paper, dict):
@@ -151,7 +151,7 @@ def generate_variables(
 
     original = engine.replay(LEGACY_SCENARIO, identity_config)
     remount = engine.replay(LEGACY_SCENARIO, REMOUNT_CONFIG)
-    op_diff = diff_outcomes(original, remount)
+    op_diff = diff_outcomes(original, remount, scenario=LEGACY_SCENARIO)
 
     # Deepened canonical reports — same single-source factories as mission.py.
     risk = canonical_risk_report()

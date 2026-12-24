@@ -109,10 +109,15 @@ def conclusions_hold(
     ``None`` use their canonical values as defaults for whichever conclusion
     does not depend on them.
     """
-    engine = ReplayEngine(sensitivity=float(sensitivity or DEFAULT_SENSITIVITY))
+    sensitivity_value = (
+        DEFAULT_SENSITIVITY if sensitivity is None else float(sensitivity)
+    )
+    engine = ReplayEngine(sensitivity=sensitivity_value)
     original = engine.replay(LEGACY_SCENARIO, _IDENTITY_CONFIG)
     remount = engine.replay(LEGACY_SCENARIO, REMOUNT_CONFIG)
-    a_improved = diff_outcomes(original, remount).overall == "improved"
+    a_improved = (
+        diff_outcomes(original, remount, scenario=LEGACY_SCENARIO).overall == "improved"
+    )
 
     rate = float(detection_rate if detection_rate is not None else DETECTION_RATE)
     b_positive = (

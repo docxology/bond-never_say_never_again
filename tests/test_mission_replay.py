@@ -190,6 +190,18 @@ def test_scenario_rejects_bad_timeline_days():
             Scenario(name="S", objectives=(good,), timeline_days=bad)  # type: ignore[arg-type]
 
 
+def test_scenario_rejects_duplicate_objective_ids():
+    """Duplicate ids would collapse downstream id-keyed maps silently."""
+    first = ObjectiveSpec(
+        objective_id="dup", weight=1.0, difficulty=0.9, baseline_intel=0.1
+    )
+    second = ObjectiveSpec(
+        objective_id="dup", weight=1.0, difficulty=0.1, baseline_intel=0.9
+    )
+    with pytest.raises(ValueError, match="duplicate objective_id.*'dup'"):
+        Scenario(name="DUP", objectives=(first, second))
+
+
 def test_scenario_accepts_a_valid_timeline():
     """Positive control: the guard above rejects bad input without rejecting good."""
     good = ObjectiveSpec(

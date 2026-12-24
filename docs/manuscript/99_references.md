@@ -1,6 +1,6 @@
 # References
 
-Bibliography entries live in `manuscript/references.bib` and are cited by key
+Bibliography entries live in `docs/manuscript/references.bib` and are cited by key
 in the prose sections; this page is the human-readable mirror. Every model this
 package implements is attributed to a real, checkable source — nothing is cited
 that the code does not implement.

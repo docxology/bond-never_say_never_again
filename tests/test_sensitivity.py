@@ -27,6 +27,13 @@ def test_canonical_parameters_hold_both_conclusions():
     assert conclusions_hold(detection_rate=DETECTION_RATE) is True
 
 
+def test_invalid_sensitivity_is_rejected_not_defaulted():
+    """Explicit 0.0 is invalid input, not a request for the default."""
+    for bad in (0.0, -1.0, float("nan"), float("inf"), -float("inf")):
+        with pytest.raises(ValueError, match="sensitivity"):
+            conclusions_hold(sensitivity=bad)
+
+
 def test_sensitivity_result_shape_and_canonical():
     result = robust_range("sensitivity")
     assert isinstance(result, SensitivityResult)

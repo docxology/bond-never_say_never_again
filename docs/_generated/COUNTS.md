@@ -10,7 +10,7 @@ uv run python scripts/z_generate_counts.py
 
 ## Test suite
 
-- **Tests passed**: 171 passed, 0 failed, 0 skipped
+- **Tests passed**: 177 passed, 0 failed, 0 skipped
 - **Source coverage on `src/`**: **100.00 %** (line + branch, floor 90 %)
 
 Command: `uv run pytest tests/ --cov=src --cov-fail-under=90`
@@ -25,11 +25,11 @@ Command: `uv run pytest tests/ --cov=src --cov-fail-under=90`
 | `src/never_say_never_again/legacy_assets.py` | 107 | 26 | 100.00 % |
 | `src/never_say_never_again/manuscript_variables.py` | 82 | 20 | 100.00 % |
 | `src/never_say_never_again/mission.py` | 53 | 0 | 100.00 % |
-| `src/never_say_never_again/mission_replay.py` | 100 | 30 | 100.00 % |
-| `src/never_say_never_again/op_diff.py` | 73 | 18 | 100.00 % |
+| `src/never_say_never_again/mission_replay.py` | 104 | 32 | 100.00 % |
+| `src/never_say_never_again/op_diff.py` | 77 | 20 | 100.00 % |
 | `src/never_say_never_again/remount_risk.py` | 87 | 28 | 100.00 % |
-| `src/never_say_never_again/sensitivity.py` | 63 | 10 | 100.00 % |
-| **TOTAL** | **827** | **184** | **100.00 %** |
+| `src/never_say_never_again/sensitivity.py` | 64 | 10 | 100.00 % |
+| **TOTAL** | **836** | **188** | **100.00 %** |
 
 ## Caveat on 100 %
 

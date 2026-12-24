@@ -81,7 +81,7 @@ __all__ = ["GADGET_REGISTRY", "MissionProvider"]
 GADGET_REGISTRY = GadgetRegistry()
 
 #: Deterministic seed recorded in provenance. Sourced from the pure core so the
-#: mission, the manuscript tokens, and ``manuscript/config.yaml`` cannot drift
+#: mission, the manuscript tokens, and ``docs/manuscript/config.yaml`` cannot drift
 #: apart (the drift is asserted in ``tests/test_manuscript_variables.py``).
 #: This mission performs no random draws, so the seed is provenance-only.
 _SEED = MISSION_SEED
@@ -245,7 +245,7 @@ class MissionProvider:
         """Run the replay → diff → migrate → risk → allocate → learn pipeline."""
         original = self._engine.replay(LEGACY_SCENARIO, _IDENTITY_CONFIG)
         remount = self._engine.replay(LEGACY_SCENARIO, REMOUNT_CONFIG)
-        op_diff = diff_outcomes(original, remount)
+        op_diff = diff_outcomes(original, remount, scenario=LEGACY_SCENARIO)
 
         catalog = canonical_catalog()
         new_contents = {

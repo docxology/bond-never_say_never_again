@@ -39,13 +39,6 @@ These are real bounds on what the results support, not caveats-as-decoration.
 - The success model is a single Logistic curve with a hand-chosen sensitivity;
   it is illustrative, not a forecast calibrated against operational data. No
   claim in this manuscript is an empirical claim about real operations.
-- `diff_outcomes` aligns objectives by id and **skips** objectives present on
-  only one side: they appear in no diff and in none of the counts. Comparing
-  two scenarios with different objective sets therefore silently compares only
-  the intersection.
-- Objective weights are recovered by scenario *name*. A caller-built scenario
-  that reuses the canonical name with different weights would be diffed against
-  the canonical weights.
 - The migration is fingerprint-only. It detects tampering against a declared
   digest but models no cryptographic provenance — no signatures, no chain of
   custody, and no protection against an attacker who rewrites content and

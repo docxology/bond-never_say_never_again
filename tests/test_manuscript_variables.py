@@ -113,7 +113,7 @@ def test_every_prose_token_resolves_from_live_manuscript():
 def assert_config_mirrors_the_code_constants(config: dict[str, object]) -> None:
     """The config-mirror gate itself, runnable against *any* loaded config.
 
-    `manuscript/config.yaml` documents the parameters; the code constants are
+    `docs/manuscript/config.yaml` documents the parameters; the code constants are
     the source. Without this gate the mirror could drift silently and the setup
     section would describe a model nobody runs. Each assertion names the
     constant it binds to, so a mismatch says exactly which pair diverged.
@@ -304,7 +304,9 @@ def test_no_bare_metric_numerals_in_results_prose():
     paths, and token braces. A hand-typed score like ``0.5161`` would trip this;
     a ``{{TOKEN}}`` would not.
     """
-    text = (PACKAGE_ROOT / "docs" / "manuscript" / "03_results.md").read_text(encoding="utf-8")
+    text = (PACKAGE_ROOT / "docs" / "manuscript" / "03_results.md").read_text(
+        encoding="utf-8"
+    )
     stripped = _TOKEN_RE.sub("TOKEN", text)
     stripped = re.sub(r"`[^`]*`", "CODE", stripped)
     stripped = re.sub(r"!\[[^\]]*\]\([^)]*\)", "FIGURE", stripped)

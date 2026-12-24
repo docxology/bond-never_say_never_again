@@ -7,7 +7,7 @@ strict cross-reference gate.
 
 ## Manuscript variables
 
-The manuscript is hydrated from `manuscript/config.yaml` plus the live domain
+The manuscript is hydrated from `docs/manuscript/config.yaml` plus the live domain
 surface via `scripts/z_generate_manuscript_variables.py`. Use the
 `{{TOKEN}}`-substitution form (e.g. `{{ORIGINAL_COMMAND_SCORE}}`) for any
 number that must stay in lockstep with the code. Strict generation fails if any
@@ -28,14 +28,14 @@ The generated tokens are:
   `LEARN_TARGET_ITERATION`
 - `PYTHON_VERSION`, `MANUSCRIPT_DATE`
 
-`MANUSCRIPT_DATE` is `paper.date` from `manuscript/config.yaml` — a committed
+`MANUSCRIPT_DATE` is `paper.date` from `docs/manuscript/config.yaml` — a committed
 value, not a wall-clock read. No token may be derived from the clock: the
 manuscript claims byte-level reproducibility, and
 `tests/test_regeneration_determinism.py` enforces it by regenerating twice.
 
 ## Citations
 
-Use Pandoc-style citations `[@key]` referencing `manuscript/references.bib`.
+Use Pandoc-style citations `[@key]` referencing `docs/manuscript/references.bib`.
 
 ## Figures
 

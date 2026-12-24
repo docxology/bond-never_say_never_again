@@ -26,7 +26,7 @@ surfaces:
     purity: "implements the frozen MissionProvider protocol; registers gadgets"
   - path: "src/never_say_never_again/manuscript_variables.py"
     role: "token hydration"
-    purity: "reads manuscript/config.yaml + domain surface"
+    purity: "reads docs/manuscript/config.yaml + domain surface"
   - path: "src/never_say_never_again/figures.py"
     role: "rendering"
     purity: "deterministic matplotlib (Agg) to output/figures/"
