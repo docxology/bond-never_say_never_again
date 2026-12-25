@@ -10,10 +10,12 @@ uv run python scripts/z_generate_counts.py
 
 ## Test suite
 
-- **Tests passed**: 177 passed, 0 failed, 0 skipped
+- **Tests passed**: 181 passed, 0 failed, 0 skipped (excludes the `test_z_generate_counts` meta-test, which re-invokes this generator)
 - **Source coverage on `src/`**: **100.00 %** (line + branch, floor 90 %)
 
-Command: `uv run pytest tests/ --cov=src --cov-fail-under=90`
+Measuring command for the recorded counts: `uv run pytest tests/ --cov=src --cov-fail-under=90 -k "not test_z_generate_counts"`
+
+The meta-test `test_z_generate_counts_regenerates_identical_file` is excluded from that nested run because it re-invokes this generator. The full verification gate `uv run pytest tests/ --cov=src --cov-fail-under=90` therefore runs one additional test.
 
 ## Module coverage (from the gate run)
 
@@ -23,13 +25,13 @@ Command: `uv run pytest tests/ --cov=src --cov-fail-under=90`
 | `src/never_say_never_again/figures.py` | 111 | 6 | 100.00 % |
 | `src/never_say_never_again/learning_curve.py` | 60 | 18 | 100.00 % |
 | `src/never_say_never_again/legacy_assets.py` | 107 | 26 | 100.00 % |
-| `src/never_say_never_again/manuscript_variables.py` | 82 | 20 | 100.00 % |
+| `src/never_say_never_again/manuscript_variables.py` | 88 | 26 | 100.00 % |
 | `src/never_say_never_again/mission.py` | 53 | 0 | 100.00 % |
 | `src/never_say_never_again/mission_replay.py` | 104 | 32 | 100.00 % |
 | `src/never_say_never_again/op_diff.py` | 77 | 20 | 100.00 % |
 | `src/never_say_never_again/remount_risk.py` | 87 | 28 | 100.00 % |
 | `src/never_say_never_again/sensitivity.py` | 64 | 10 | 100.00 % |
-| **TOTAL** | **836** | **188** | **100.00 %** |
+| **TOTAL** | **842** | **194** | **100.00 %** |
 
 ## Caveat on 100 %
 

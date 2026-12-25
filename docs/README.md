@@ -5,7 +5,7 @@
 Documentation for the `never_say_never_again` film package of PROJECT BOND,
 mission codename **REMOUNT**. This directory holds the *operational* docs — how
 the package is built, tested, and safely modified. The *scientific* write-up
-(what the models are and what they produced) lives in `manuscript/` (publication
+(what the models are and what they produced) lives in `docs/manuscript/` (publication
 status: [`MANUSCRIPT_STATUS.md`](manuscript/MANUSCRIPT_STATUS.md)), and the
 package overview lives in `../README.md`.
 

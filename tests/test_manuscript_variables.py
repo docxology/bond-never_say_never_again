@@ -9,6 +9,8 @@ strict mode. Real config + real domain computation, no mocks.
 from __future__ import annotations
 
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -295,6 +297,56 @@ def test_fulfilled_tokens_match_a_live_replay():
     assert variables["REMOUNT_FULFILLED"] == str(remount.objectives_fulfilled)
     delta = remount.objectives_fulfilled - original.objectives_fulfilled
     assert variables["FULFILLED_DELTA"] == f"{delta:+d}"
+
+
+def test_resolve_manuscript_tree_removes_stale_sections(tmp_path: Path):
+    """A removed or renamed source section must not linger in the output tree."""
+    ms_dir = tmp_path / "ms"
+    ms_dir.mkdir()
+    (ms_dir / "00_a.md").write_text("section a", encoding="utf-8")
+    (ms_dir / "01_b.md").write_text("section b", encoding="utf-8")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    (out_dir / "notes.md").write_text("keep me", encoding="utf-8")
+
+    resolve_manuscript_tree({}, manuscript_dir=ms_dir, output_dir=out_dir)
+    assert sorted(p.name for p in out_dir.glob("[0-9][0-9]_*.md")) == [
+        "00_a.md",
+        "01_b.md",
+    ]
+
+    (ms_dir / "01_b.md").unlink()
+    resolve_manuscript_tree({}, manuscript_dir=ms_dir, output_dir=out_dir)
+    assert sorted(p.name for p in out_dir.glob("[0-9][0-9]_*.md")) == ["00_a.md"]
+
+    (ms_dir / "00_a.md").rename(ms_dir / "00_renamed.md")
+    resolve_manuscript_tree({}, manuscript_dir=ms_dir, output_dir=out_dir)
+    assert sorted(p.name for p in out_dir.glob("[0-9][0-9]_*.md")) == ["00_renamed.md"]
+    assert (out_dir / "notes.md").read_text(encoding="utf-8") == "keep me"
+
+
+def test_generated_manuscript_figure_links_resolve(tmp_path: Path):
+    """Every image link in the generated render tree points at a real figure."""
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(PACKAGE_ROOT / "scripts" / "z_generate_manuscript_variables.py"),
+            "--output-root",
+            str(tmp_path),
+        ],
+        cwd=PACKAGE_ROOT,
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+
+    results = tmp_path / "manuscript" / "03_results.md"
+    links = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", results.read_text(encoding="utf-8"))
+    assert len(links) == 5
+    for link in links:
+        assert (results.parent / link).resolve().is_file(), f"missing figure: {link}"
 
 
 def test_no_bare_metric_numerals_in_results_prose():

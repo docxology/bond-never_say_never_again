@@ -46,5 +46,9 @@ Prerequisites: Python 3.11+ with `uv`; Pandoc 3.x and XeLaTeX for the PDF.
 uv run python scripts/z_generate_manuscript_variables.py
 ```
 
-Writes `output/data/manuscript_variables.json` and the token-resolved sections
-to `output/manuscript/`. Build the PDF from `output/manuscript/` with Pandoc.
+Writes `output/data/manuscript_variables.json`, the token-resolved sections
+to `output/manuscript/`, and the five figures to `output/figures/`. Build the
+PDF from `output/manuscript/` with Pandoc: the sections link to the figures as
+`../figures/<name>.png`, which resolves from `output/manuscript/` to
+`output/figures/`. In the source tree those links point at generated output, so
+they resolve only after the generator has run.

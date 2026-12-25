@@ -7,7 +7,7 @@ orientation; this is the checklist.
 
 - Work only inside this package directory. Never edit a sibling BOND package,
   a bond root file, or the template repository.
-- The canonical upstream is **`docxology/bond-never_say_never_again`** (private,
+- The canonical upstream is **`docxology/bond-never_say_never_again`** (public,
   branch `main`). Commit here; publish only through a reviewed pull request,
   never by an ad-hoc push. Commit with path-scoped adds inside this repo only.
 - `output/` is git-ignored and fully regenerable. Never hand-edit anything
@@ -28,6 +28,9 @@ orientation; this is the checklist.
    `sensitivity.py` import stdlib only — no `bond_api`, no `infrastructure`, no third-party runtime
    dependency. Only `mission.py` imports `bond_api`; only `figures.py` imports
    Matplotlib; only `manuscript_variables.py` imports `yaml`.
+   `tests/test_mission_provider.py` parses each core module's imports with `ast`
+   and allows only standard-library roots plus intra-core modules, so a stray
+   import fails the suite rather than degrading quietly.
 2. **Protocol stability.** `mission.py` must keep exposing, unchanged:
    module-level `GADGET_REGISTRY`; a top-level class named `MissionProvider`;
    its `film = "never_say_never_again"` attribute; and the five methods

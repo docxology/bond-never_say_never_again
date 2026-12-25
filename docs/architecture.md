@@ -24,10 +24,11 @@ src/never_say_never_again/
   └── sensitivity.py          CORE  one-at-a-time sensitivity analysis
 ```
 
-Dependency direction is strictly downward. Core modules import stdlib and, in
-two cases, each other (`op_diff` and `learning_curve` both import
-`mission_replay`); adapters import core; scripts import adapters. Nothing
-imports upward.
+Dependency direction is strictly downward. Core modules import stdlib and other
+core modules: `op_diff`, `asset_allocator`, `learning_curve`, and `sensitivity`
+import `mission_replay`, and `sensitivity` also imports `learning_curve`,
+`op_diff`, and `remount_risk`. Adaptors import core; scripts import adaptors.
+Nothing imports upward.
 
 ## The pure domain core
 

@@ -1,4 +1,4 @@
-# manuscript/ — agent instructions (REMOUNT)
+# docs/manuscript/ — agent instructions (REMOUNT)
 
 Rules for editing the Never Say Never Again (REMOUNT) manuscript. The single
 rule that matters most: **you may not type a number into prose.**
@@ -68,5 +68,7 @@ uv run python scripts/z_generate_manuscript_variables.py
 
 Writes `output/data/manuscript_variables.json`, the resolved tree under
 `output/manuscript/`, and the five figures under `output/figures/`. All of
-`output/` is git-ignored. Add `--allow-draft` only for a deliberate
+`output/` is git-ignored. The resolved sections link to the figures as
+`../figures/<name>.png`, which resolves from `output/manuscript/` to
+`output/figures/`. Add `--allow-draft` only for a deliberate
 work-in-progress; it disables the strict token gate.

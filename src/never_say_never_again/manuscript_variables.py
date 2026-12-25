@@ -273,6 +273,10 @@ def resolve_manuscript_tree(
     ``SYNTAX.md``). In strict mode any leftover ``{{TOKEN}}`` fails resolution
     so the manuscript can never render with raw braces.
 
+    The target tree mirrors the current source section set: stale
+    ``NN_*.md`` files from an earlier revision are removed, so a renamed or
+    deleted section cannot linger in the rendered manuscript.
+
     Returns the output directory and the sorted list of resolved file names.
     """
     manuscript_dir = (
@@ -285,7 +289,7 @@ def resolve_manuscript_tree(
         if output_dir is not None
         else PACKAGE_ROOT / "output" / "manuscript"
     )
-    resolved: list[str] = []
+    resolved_files: list[tuple[str, str]] = []
     for source in sorted(manuscript_dir.glob("[0-9][0-9]_*.md")):
         text = source.read_text(encoding="utf-8")
         for token, value in variables.items():
@@ -295,7 +299,15 @@ def resolve_manuscript_tree(
             raise ValueError(
                 f"unresolved manuscript tokens in {source.name}: {unresolved}"
             )
-        output_dir.mkdir(parents=True, exist_ok=True)
-        (output_dir / source.name).write_text(text, encoding="utf-8")
-        resolved.append(source.name)
+        resolved_files.append((source.name, text))
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    current_names = {name for name, _ in resolved_files}
+    for stale in sorted(output_dir.glob("[0-9][0-9]_*.md")):
+        if stale.name not in current_names:
+            stale.unlink()
+    for name, text in resolved_files:
+        (output_dir / name).write_text(text, encoding="utf-8")
+
+    resolved = [name for name, _ in resolved_files]
     return output_dir, resolved

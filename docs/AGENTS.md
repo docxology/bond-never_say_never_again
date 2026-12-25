@@ -30,8 +30,9 @@ are the ones that have actually caused problems here.
 2. **Keep the domain core pure.** The seven modules `mission_replay.py`,
    `op_diff.py`, `legacy_assets.py`, `remount_risk.py`, `asset_allocator.py`,
    `learning_curve.py`, and `sensitivity.py` import stdlib only — no `bond_api`, no
-   `infrastructure`. `tests/test_mission_provider.py` enforces this by reading
-   the files, so a stray import fails the suite rather than degrading quietly.
+   `infrastructure`. `tests/test_mission_provider.py` parses each core module's
+   imports with `ast` and allows only standard-library roots and intra-core
+   modules, so a stray import fails the suite rather than degrading quietly.
 3. **Never hand-author a metric.** Every number in `docs/manuscript/` arrives as a
    `{{TOKEN}}` from `manuscript_variables.py`. A test scans the results section
    for bare decimals and fails on any it finds.

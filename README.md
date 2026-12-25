@@ -28,7 +28,7 @@ flowchart TD
 
 The branches group implemented capabilities; they do not imply a runtime order.
 
-**Source map:** [`mission_replay.py`](src/never_say_never_again/mission_replay.py), [`op_diff.py`](src/never_say_never_again/op_diff.py); [`legacy_assets.py`](src/never_say_never_again/legacy_assets.py), [`asset_allocator.py`](src/never_say_never_again/asset_allocator.py); [`remount_risk.py`](src/never_say_never_again/remount_risk.py), [`learning_curve.py`](src/never_say_never_again/learning_curve.py); [`mission.py`](src/never_say_never_again/mission.py).
+**Source map:** [`mission_replay.py`](src/never_say_never_again/mission_replay.py), [`op_diff.py`](src/never_say_never_again/op_diff.py); [`legacy_assets.py`](src/never_say_never_again/legacy_assets.py), [`asset_allocator.py`](src/never_say_never_again/asset_allocator.py); [`remount_risk.py`](src/never_say_never_again/remount_risk.py), [`learning_curve.py`](src/never_say_never_again/learning_curve.py), [`sensitivity.py`](src/never_say_never_again/sensitivity.py); [`mission.py`](src/never_say_never_again/mission.py).
 
 *Never Say Never Again* (1983) is itself a **remount** of *Thunderball* (1965):
 a completed operation re-opened, modernized, and re-run. This package makes
@@ -70,7 +70,7 @@ Adapters — the only modules that know about anything outside the core:
 | --- | --- |
 | `src/never_say_never_again/mission.py` | Implements the frozen `bond_api.MissionProvider` (`brief`/`recon`/`plan`/`execute`/`debrief`); publishes six gadgets on a module-level `GADGET_REGISTRY`. |
 | `src/never_say_never_again/manuscript_variables.py` | Hydrates every manuscript `{{TOKEN}}` from `docs/manuscript/config.yaml` plus the live domain surface. |
-| `src/never_say_never_again/figures.py` | Four deterministic Matplotlib (Agg) figures into `output/figures/`. |
+| `src/never_say_never_again/figures.py` | Five deterministic Matplotlib (Agg) figures into `output/figures/`. |
 
 ## The MissionProvider surface
 
@@ -168,7 +168,7 @@ re-measure rather than trusting a figure quoted in prose.
 ## Repository
 
 Canonical upstream: [`docxology/bond-never_say_never_again`](https://github.com/docxology/bond-never_say_never_again)
-(private, branch `main`). This is a PROJECT BOND working tree — publish through
+(public repository, branch `main`). This is a PROJECT BOND working tree — publish through
 a reviewed pull request
 rather than by an ad-hoc push from the package directory, and never
 force-push.

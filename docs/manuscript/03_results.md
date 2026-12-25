@@ -18,7 +18,7 @@ objective, {{NUM_IMPROVED}} improve, {{NUM_REGRESSED}} regress, and
 
 ## Figure: original vs remount
 
-![Op diff — original vs remount objective scores](figures/op_diff_scores.png)
+![Op diff — original vs remount objective scores](../figures/op_diff_scores.png)
 
 The grouped bar figure (rendered by `src/never_say_never_again/figures.py`
 into `output/figures/op_diff_scores.png`) shows each objective's score under
@@ -35,7 +35,7 @@ catalog-wide stable fingerprint — the SHA-256 over the sorted
 declared fingerprint does not match its content, so a tampered legacy record
 cannot silently enter the remount.
 
-![Migrated asset distribution](figures/asset_distribution.png)
+![Migrated asset distribution](../figures/asset_distribution.png)
 
 ## Remount risk
 
@@ -89,7 +89,7 @@ within the `(1 - 1/e)` factor of the general submodular bound — checked in
 `tests/test_asset_allocator.py` against the maximum over every feasible split
 of the budget, with the unweighted-selection variant failing the same check.
 
-![Marginal-gain asset allocation](figures/asset_allocation.png)
+![Marginal-gain asset allocation](../figures/asset_allocation.png)
 
 ## Replay learning curve
 
@@ -105,7 +105,7 @@ both ends of the curve are computed by the engine rather than posited. A target
 at or above that asymptote is reported as unreachable rather than as met on the
 first iteration — the curve approaches its asymptote but never attains it.
 
-![Replay learning curve](figures/learning_curve.png)
+![Replay learning curve](../figures/learning_curve.png)
 
 ## Sensitivity and robustness
 
@@ -122,7 +122,7 @@ hold:
 | Detection rate | {{SENS_SWEEP_DETECTION_RATE}} | [{{SENS_DETECTION_RATE_ROBUST_LO}}, {{SENS_DETECTION_RATE_ROBUST_HI}}] | conclusion (b) breaks at high rate ({{SENS_DETECTION_RATE_SPANS}} = spans) |
 | Learning rate | {{SENS_SWEEP_LEARNING_RATE}} | [{{SENS_LEARNING_RATE_ROBUST_LO}}, {{SENS_LEARNING_RATE_ROBUST_HI}}] | affects neither (a) nor (b) ({{SENS_LEARNING_RATE_SPANS}} = spans) |
 
-![Sensitivity sweep — robust parameter sub-ranges](figures/sensitivity_sweep.png)
+![Sensitivity sweep — robust parameter sub-ranges](../figures/sensitivity_sweep.png)
 
 Interpretation. The remount-improvement conclusion is *not* a knife-edge of the
 logistic steepness: it holds across the entire declared sensitivity sweep,

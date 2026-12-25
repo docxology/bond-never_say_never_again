@@ -40,7 +40,7 @@ Use Pandoc-style citations `[@key]` referencing `docs/manuscript/references.bib`
 ## Figures
 
 Reference figures by their rendered path, e.g.
-`![Op diff — original vs remount](figures/op_diff_scores.png)`.
+`![Op diff — original vs remount](../figures/op_diff_scores.png)`.
 
 ## Rules
 
