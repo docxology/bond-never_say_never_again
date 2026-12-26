@@ -95,3 +95,8 @@ remount:
     sweep_detection_rate: [0.05, 1.0]
     sweep_learning_rate: [0.05, 1.0]
     steps: 401
+
+files:
+  - "standard_overview.md"
+  - "07_scope_and_related_work.md"
+  - "99_references.md"
