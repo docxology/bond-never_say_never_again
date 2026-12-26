@@ -172,3 +172,7 @@ Canonical upstream: [`docxology/bond-never_say_never_again`](https://github.com/
 a reviewed pull request
 rather than by an ad-hoc push from the package directory, and never
 force-push.
+
+## License
+
+Released under the repository [LICENSE](LICENSE).
