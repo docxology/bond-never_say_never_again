@@ -1,6 +1,6 @@
 # Never Say Never Again API reference
 
-This directory is the API reference surface for `Never Say Never Again` (0.1.0).
+This directory is the API reference surface for `Never Say Never Again` (2026.12.29).
 
 ## Entry points
 

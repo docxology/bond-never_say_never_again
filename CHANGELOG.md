@@ -9,6 +9,16 @@ All notable changes to this project are documented here.
 - Clarified that `optimal_campaign_length` returns the first replay count
   at which the campaign breaks even or loses value. The calculation is unchanged.
 
+## [2026.12.29] (planned)
+
+### Changed
+
+- Use calendar versions for development. Retain the original citation and
+  the December repository-standard milestone.
+- Map the existing advisory profile and experiment plan to the Template
+  schema. Document the figure and table identifiers and include source
+  copies of the manuscript figures for readers of the repository.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

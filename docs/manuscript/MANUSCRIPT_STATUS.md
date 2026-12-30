@@ -1,6 +1,6 @@
 # Manuscript Status — never_say_never_again (REMOUNT)
 
-Repo type: PROJECT BOND film mission package (`never_say_never_again` 0.1.0 —
+Repo type: PROJECT BOND film mission package (`never_say_never_again` 2026.12.29 —
 a deterministic mission-software package for *Never Say Never Again* (1983),
 mission codename **REMOUNT**; Python).
 

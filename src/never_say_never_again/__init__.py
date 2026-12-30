@@ -22,7 +22,7 @@ on these. See :mod:`~never_say_never_again.mission` for the provider.
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "2026.12.29"
 
 from never_say_never_again.asset_allocator import (
     ALLOCATION_BUDGET,

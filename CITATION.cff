@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "Cite the development snapshot by Git commit. The reference identifies the original software."
 title: "Never Say Never Again: REMOUNT — Special-Agent Mission Software"
 abstract: >-
   A BOND film package implementing the frozen bond_api MissionProvider protocol
@@ -11,8 +11,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6232-9096"
     email: "daniel@activeinference.institute"
     affiliation: "Active Inference Institute"
-version: "0.1.0"
-date-released: "2026-08-04"
+version: "2026.12.29"
 keywords:
   - "legacy mission replay"
   - "op diff"
@@ -22,3 +21,16 @@ keywords:
   - "reproducible research"
 license: "MIT"
 repository-code: "https://github.com/docxology/bond-never_say_never_again"
+references:
+  - type: software
+    title: "Never Say Never Again: REMOUNT — Special-Agent Mission Software"
+    authors:
+      - family-names: Friedman
+        given-names: Daniel Ari
+        orcid: "https://orcid.org/0000-0001-6232-9096"
+        email: "daniel@activeinference.institute"
+        affiliation: "Active Inference Institute"
+    repository-code: "https://github.com/docxology/bond-never_say_never_again"
+    commit: "8000a04a326d49237613280008322aac054b6593"
+    version: "0.1.0"
+    date-released: "2026-08-04"
