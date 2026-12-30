@@ -42,3 +42,12 @@ emits `{{TOKEN}}` values, and the manuscript prose contains only tokens. The
 readers, and the mirror is asserted against the code in
 `tests/test_manuscript_variables.py`, so it cannot drift silently. If you find
 yourself typing a number into prose, add a variable instead.
+
+## Repository metadata
+
+The [Sidecar manifest](../.docxology/manifest.toml) identifies this repository
+by its GitHub name. The [plain lock](../.docxology/.sidecar-lock.toml) lists
+no recipients or sealed files. Neither file supplies mission inputs.
+
+Run `uv run --no-sync pytest tests/test_sidecar.py -q` after installing the
+development dependencies to check the public metadata.

@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Added public Sidecar metadata and tests for the repository name and
+  empty lock. With the pinned protocol and development dependencies,
+  `python -m pytest -q` passed, including both new metadata tests.
+
 ### Fixed
 
 - Clarified that `optimal_campaign_length` returns the first replay count

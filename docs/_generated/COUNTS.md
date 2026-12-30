@@ -10,7 +10,7 @@ uv run python scripts/z_generate_counts.py
 
 ## Test suite
 
-- **Tests passed**: 182 passed, 0 failed, 0 skipped (excludes the `test_z_generate_counts` meta-test, which re-invokes this generator)
+- **Tests passed**: 184 passed, 0 failed, 0 skipped (excludes the `test_z_generate_counts` meta-test, which re-invokes this generator)
 - **Source coverage on `src/`**: **100.00 %** (line + branch, floor 90 %)
 
 Measuring command for the recorded counts: `uv run pytest tests/ --cov=src --cov-fail-under=90 -k "not test_z_generate_counts"`
