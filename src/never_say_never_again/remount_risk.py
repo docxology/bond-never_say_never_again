@@ -172,15 +172,14 @@ def optimal_campaign_length(
     reward: float,
     penalty: float,
 ) -> int:
-    """Smallest replay count ``N`` at which the campaign expected value (first)
-    becomes non-positive, i.e. the last length at which the campaign still pays.
+    """Return the first replay count ``N`` with non-positive expected value.
 
-    ``campaign_ev`` is strictly decreasing in the replay count ``N`` (reliability
-    is constant in ``N`` while the detection term ``1 - exp(-rate * N)`` rises),
-    so the crossing is unique. Returns ``1`` when even a single replay is
-    already non-positive. Raises ``ValueError`` when the campaign never crosses
-    into non-positive territory within ``1.._MAX_CROSSING_SCAN`` replays (the
-    asymptote ``reliability * reward - penalty`` stays positive).
+    A campaign of length ``N`` breaks even or loses value. If ``N > 1``,
+    ``N - 1`` is the last profitable length. If ``N == 1``, no positive
+    campaign length is profitable.
+
+    Raise ``ValueError`` if the expected value stays positive for every
+    replay count from 1 through ``_MAX_CROSSING_SCAN - 1``.
     """
     _require_non_negative(rate, "rate")
     _require_non_negative(reward, "reward")
@@ -195,11 +194,7 @@ def optimal_campaign_length(
             penalty,
         )
 
-    # Scan upward from 1. The sequence is strictly decreasing, so the first
-    # non-positive value is the crossing. The bound is generous: detection
-    # probability reaches 1 - exp(-rate * N) which drives EV toward the
-    # asymptote; with finite reward/penalty the crossing is reached quickly or
-    # the asymptote is positive (never crosses).
+    # Reliability is fixed and detection cost cannot decrease with replay count.
     for n in range(1, _MAX_CROSSING_SCAN):
         if _ev(n) <= 0.0:
             return n
