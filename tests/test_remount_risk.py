@@ -256,6 +256,20 @@ def test_optimal_campaign_length_is_the_first_non_positive_crossing():
     assert func > REPLAY_CAMPAIGN_LENGTH
 
 
+def test_optimal_campaign_length_includes_exact_break_even() -> None:
+    """A zero return on replay two makes one replay the last profitable length."""
+    rate = 0.25
+    first = detection_probability(rate, 1)
+    second = detection_probability(rate, 2)
+    reward = second
+    assert campaign_expected_value(1.0, first, reward, 1.0) > 0.0
+    assert campaign_expected_value(1.0, second, reward, 1.0) == 0.0
+    crossing = optimal_campaign_length(
+        rate=rate, blocks=((1.0,),), reward=reward, penalty=1.0
+    )
+    assert crossing == 2
+
+
 def test_optimal_campaign_length_boundary_when_single_replay_already_negative():
     """A very high rate makes even one replay non-positive -> crossing = 1."""
     crossing = optimal_campaign_length(
