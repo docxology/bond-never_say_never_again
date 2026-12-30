@@ -1,36 +1,40 @@
 # Experiment plan — never_say_never_again (REMOUNT)
-# Declarative plan for the canonical remount experiment. Validation input only.
-film: "never_say_never_again"
-codename: "REMOUNT"
-scenario: "THUNDERBALL-65"
-
-condition:
-  - id: "original"
+# Declarative validation metadata. See docs/manuscript/figures/README.md for IDs.
+conditions:
+  - name: "original"
+    role: reference
     description: "identity config (no remount deltas)"
-  - id: "remount"
+  - name: "remount"
+    role: proposed
     description: "REMOUNT_CONFIG (intel bonus 0.15, doctrine 1.0)"
 
-primary_metric: "command_score (weighted mean of objective scores)"
+metrics:
+  primary:
+    name: "command_score (weighted mean of objective scores)"
+    direction: maximize
+
+protocol: |-
+  Compare original and remount in never_say_never_again (REMOUNT), scenario THUNDERBALL-65.
+  Keep seed 13, no random draws and no wall-clock values in artifacts.
+  Inspect docs/manuscript/03_results.md: command score original vs remount.
+  Resolve figure IDs to output/figures/ using docs/manuscript/figures/README.md.
 
 expected_figures:
-  - "output/figures/op_diff_scores.png"
-  - "output/figures/asset_distribution.png"
-  - "output/figures/learning_curve.png"
-  - "output/figures/asset_allocation.png"
+  - "fig:op-diff-scores"
+  - "fig:asset-distribution"
+  - "fig:asset-allocation"
+  - "fig:learning-curve"
+  - "fig:sensitivity-sweep"
 
 expected_tables:
-  - "docs/manuscript/03_results.md: command score original vs remount"
+  - "tbl:command-score"
 
-baseline: "original command score (identity config)"
+baselines:
+  - "original command score (identity config)"
 
-ablation:
+ablations:
   - "intel_bonus = 0.0 vs 0.15"
   - "realism_ceiling capping effective intel"
   - "replay campaign length vs campaign expected value (risk)"
   - "allocation budget vs gain ratio (marginal gain)"
   - "learning iterations vs target iteration (learning curve)"
-
-determinism:
-  seed: 13
-  random_draws: false
-  wall_clock_in_artifacts: false

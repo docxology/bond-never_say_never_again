@@ -15,7 +15,7 @@ Layout:
 | `mission.py` | Thin `bond_api.MissionProvider` adapter + gadget registration |
 | `manuscript_variables.py` | `{{TOKEN}}` hydration from `docs/manuscript/config.yaml` + domain surface |
 | `figures.py` | Deterministic Matplotlib figures (Agg) to `output/figures/` |
-| `__init__.py` | Public API + `__version__ = "0.1.0"` |
+| `__init__.py` | Public API + `__version__ = "2026.12.29"` |
 
 The mathematical core (all seven `*_replay/op_diff/legacy_assets/remount_risk/
 asset_allocator/learning_curve/sensitivity` modules) is **pure and stdlib-only**

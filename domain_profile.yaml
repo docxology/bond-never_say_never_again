@@ -1,9 +1,7 @@
 # Domain profile — never_say_never_again (REMOUNT)
 # Declarative advisory controls. Validation inputs only; do not execute agents.
 domain: "legacy mission replay / op diff / asset migration / remount risk / allocation / replay learning"
-film: "never_say_never_again"
-codename: "REMOUNT"
-phase4_codename: "REPLAY"
+display_name: "never_say_never_again (REMOUNT, phase 4 REPLAY)"
 
 review_gates:
   - "pytest --cov=src --cov-fail-under=90"
@@ -11,23 +9,25 @@ review_gates:
   - "mypy src/ scripts/"
   - "rg template[_]code_project == zero"
 
-source_policy:
-  - "pure deterministic math: no random draws, no wall-clock in artifacts"
-  - "no mock framework; real data + computation only"
-  - "domain core imports neither bond_api nor infrastructure"
+source_policy: |-
+  pure deterministic math: no random draws, no wall-clock in artifacts
+  no mock framework; real data + computation only
+  domain core imports neither bond_api nor infrastructure
 
 artifact_expectations:
   - "output/figures/op_diff_scores.png"
   - "output/figures/asset_distribution.png"
   - "output/figures/learning_curve.png"
   - "output/figures/asset_allocation.png"
+  - "output/figures/sensitivity_sweep.png"
   - "output/data/manuscript_variables.json"
   - "output/data/remount_outcome.json"
 
 benchmark_rubric:
-  - "command_score improves original -> remount"
-  - "weighted delta sign determines overall verdict"
-  - "asset migration preserves integrity fingerprints"
-  - "campaign EV declines with replay count (detection dominates)"
-  - "asset allocation follows marginal gain with diminishing returns"
-  - "learning forecast rises monotonically toward its asymptote"
+  criteria:
+    - "command_score improves original -> remount"
+    - "weighted delta sign determines overall verdict"
+    - "asset migration preserves integrity fingerprints"
+    - "campaign EV declines with replay count (detection dominates)"
+    - "asset allocation follows marginal gain with diminishing returns"
+    - "learning forecast rises monotonically toward its asymptote"
